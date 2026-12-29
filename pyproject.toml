@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "earnings-call-analyzer"
+version = "0.1.0"
+description = "One-page earnings briefs where every claim is checked against its source and linked to it."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+earnings-brief = "earnings_brief.cli:main"
+
+[tool.setuptools]
+packages = ["earnings_brief"]

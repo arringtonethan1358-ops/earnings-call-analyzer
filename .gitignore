@@ -1,0 +1,11 @@
+# Downloads and call transcripts are other people's work: keep them local
+cache/
+transcripts/
+briefs/
+audit.json
+.env
+__pycache__/
+*.egg-info/
+.venv/
+dist/
+.DS_Store

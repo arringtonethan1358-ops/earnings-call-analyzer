@@ -2,9 +2,9 @@
 
 Give it a ticker and a call transcript. It reads the company's last two sets of SEC results and writes a one-page brief: which numbers matter, what changed since last quarter, and which analyst questions management didn't answer. Every claim links to the exact passage in the filing or the exact second of the call.
 
-[![One-page brief on Nebius, Q3 2026](examples/NBIS-2026-Q3/brief.png)](examples/NBIS-2026-Q3/brief.pdf)
+[![One-page brief on Nebius, Q3 2026](examples/NBIS-2026-Q3/brief.png)](https://arringtonethan1358-ops.github.io/earnings-call-analyzer/)
 
-**Sample output, Nebius Q3 2026:** [one-page PDF](examples/NBIS-2026-Q3/brief.pdf) or the [full version](examples/NBIS-2026-Q3/brief.md) with every question and all the workings.
+**[Open the live brief](https://arringtonethan1358-ops.github.io/earnings-call-analyzer/)** on Nebius, Q3 2026. Also as a [one-page PDF](examples/NBIS-2026-Q3/brief.pdf) or the [full version](examples/NBIS-2026-Q3/brief.md) with every question and all the workings.
 
 The company's headline was revenue up 68% on the prior quarter. The brief leads with the $325.1M of that revenue the filing calls non-recurring, and shows growth of 13% to 32% without it.
 

@@ -29,6 +29,7 @@ def main(argv=None) -> int:
     p.add_argument("--offline", action="store_true", help="use only what is already in the cache")
     p.add_argument("--sources-only", action="store_true", help="fetch and list the documents, then stop")
     p.add_argument("--redraw", type=Path, metavar="AUDIT", help="rebuild the pages from an audit.json, without a model")
+    p.add_argument("--full-link", default="brief.md", metavar="URL", help="where the page's \"full version\" link goes, if you host it")
     args = p.parse_args(argv)
     if not args.ticker and not args.redraw:
         p.error("give a ticker")
@@ -66,16 +67,16 @@ def _run(args) -> int:
         "written": date.today().isoformat(), "kept": len(result["claims"]), "dropped": len(result["dropped"]),
     }
     out = args.out or Path("briefs") / ticker
-    _write_pages(out, meta, result["claims"])
+    _write_pages(out, meta, result["claims"], args.full_link)
     # Holds word-for-word quotes from the sources, so it stays out of git (see .gitignore).
     (out / "audit.json").write_text(json.dumps(_audit_log(meta, result), indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"Wrote {out / 'brief.html'}, {out / 'brief.md'} and {out / 'audit.json'}")
     return 0
 
 
-def _write_pages(out: Path, meta: dict, claims) -> None:
+def _write_pages(out: Path, meta: dict, claims, full_link: str) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    (out / "brief.html").write_text(render.to_html(meta, claims), encoding="utf-8")
+    (out / "brief.html").write_text(render.to_html(meta, claims, full_link), encoding="utf-8")
     (out / "brief.md").write_text(render.to_markdown(meta, claims), encoding="utf-8")
 
 
@@ -83,7 +84,7 @@ def _redraw(args) -> int:
     log = json.loads(args.redraw.read_text(encoding="utf-8"))
     claims = [Claim(r["id"], r["section"], r, links=[tuple(x) for x in r["links"]]) for r in log["kept"]]
     out = args.out or args.redraw.parent
-    _write_pages(out, log["meta"], claims)
+    _write_pages(out, log["meta"], claims, args.full_link)
     print(f"Wrote {out / 'brief.html'} and {out / 'brief.md'}")
     return 0
 

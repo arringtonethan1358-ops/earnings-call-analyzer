@@ -95,7 +95,7 @@ def _math_html(claim: Claim) -> str:
     return f'<details class="math"><summary>Our math</summary>{escape(text)}</details>'
 
 
-def to_html(meta: dict, claims: List[Claim]) -> str:
+def to_html(meta: dict, claims: List[Claim], full_link: str = "brief.md") -> str:
     part = _by_section(claims)
     e = escape
     lead = "".join(
@@ -139,7 +139,7 @@ def to_html(meta: dict, claims: List[Claim]) -> str:
 <section><h2>What changed since {e(meta['prior'])}</h2>{changes}</section>
 <section><h2>What management didn't answer</h2>{dodged}</section>
 </div>
-<footer><p>{e(_footer(meta))} The most important points are shown here. <span class="screen"><a href="brief.md">The full version</a> has every question and all the workings.</span></p></footer>
+<footer><p>{e(_footer(meta))} The most important points are shown here. <span class="screen"><a href="{e(full_link)}">The full version</a> has every question and all the workings.</span></p></footer>
 </main>
 </body>
 </html>
